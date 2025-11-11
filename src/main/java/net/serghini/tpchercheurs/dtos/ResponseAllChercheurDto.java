@@ -12,5 +12,7 @@ public class ResponseAllChercheurDto {
 
         private Long id;
         private String nom;
-    }
+    private Long idEnseignant;
+
+}
 

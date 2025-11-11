@@ -12,4 +12,6 @@ import lombok.Setter;
 public class ResponseChercheurDto {
     private Long id;
     private String nom;
+    private Long idEnseignant;
+
 }

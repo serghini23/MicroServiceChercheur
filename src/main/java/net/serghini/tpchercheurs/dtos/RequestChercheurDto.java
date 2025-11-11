@@ -11,4 +11,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class RequestChercheurDto {
     private String nom;
+    private Long idEnseignant;
+
 }

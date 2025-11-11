@@ -1,7 +1,9 @@
 package net.serghini.tpchercheurs.services;
 
+import feign.FeignException;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
+import net.serghini.tpchercheurs.client.EnseignantClient;
 import net.serghini.tpchercheurs.dtos.RequestChercheurDto;
 import net.serghini.tpchercheurs.dtos.ResponseAllChercheurDto;
 import net.serghini.tpchercheurs.dtos.ResponseChercheurDto;
@@ -18,9 +20,15 @@ import java.util.List;
 public class ChercheurServiceImpl implements ChercheurService {
     private ChercheurRepository chercheurRepository;
     private ChercheurMapper  chercheurMapper;
+    private EnseignantClient enseignantClient;
 
     @Override
     public ResponseChercheurDto addChercheur(RequestChercheurDto requestChercheurDto) {
+        try {
+            enseignantClient.getEnseignantById(requestChercheurDto.getIdEnseignant());
+        } catch (FeignException.NotFound nf) {
+            throw new IllegalArgumentException("L' enseignant n'existe pas pour l'id fourni");
+        }
         Chercheur chercheur = chercheurMapper.Dto_to_entity(requestChercheurDto);
         Chercheur saved = chercheurRepository.save(chercheur);
        return chercheurMapper.entity_to_Dto(saved);

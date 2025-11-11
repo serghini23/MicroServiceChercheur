@@ -18,5 +18,6 @@ public class Chercheur {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nom;
+    private Long idEnseignant;
 
 }
